@@ -1,0 +1,54 @@
+# Python
+__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+.mypy_cache
+
+# Virtual environments
+venv
+.venv
+env
+
+# Node
+node_modules
+
+# Git
+.git
+.gitignore
+
+# IDE
+.vscode
+.idea
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+docker-compose.yml
+Dockerfile*
+
+# Debug/temp files
+debug_output*.txt
+error_log.txt
+import_error.txt
+check_imports.py
+debug_server.py
+file_list.txt
+
+# Documentation (not needed in container)
+*.md
+docs/
+LICENSE
+
+# Data (mounted as volume)
+data/
+*.db
+
+# ML models (mounted separately if needed)
+ml-models/
+
+# Frontend (separate container)
+frontend/

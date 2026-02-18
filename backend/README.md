@@ -1,67 +1,73 @@
-# Veyral - Video Analysis Modules
+# Veyral Backend Service
 
-This directory contains the core video analysis modules used by the Veyral API.
+The backend service for the Veyral platform, built with FastAPI and Python. It handles video analysis, user authentication, and serves the REST API.
 
-## Overview
+## 🏗 Architecture
 
-These modules are imported and used by the API services to perform detailed video analysis. They are not meant to be run directly but are integrated into the FastAPI backend.
+The backend is organized into a modular structure:
 
-## Modules
+- **`main.py`**: Application entry point and configuration.
+- **`routes/`**: API endpoint definitions (Auth, Videos, Analysis).
+- **`services/`**: Business logic (Video processing, AI integration, etc.).
+- **`core/`**: Core video processing library (formerly standalone).
+- **`models/`**: Database models (SQLAlchemy) and Pydantic schemas.
+- **`dependencies/`**: Dependency injection (Auth, DB session).
 
-### Core Analysis
-- **`video_processor.py`** - Video loading, frame extraction, face detection, motion analysis
-- **`hook_analyzer.py`** - Hook analysis (first 3 seconds): text detection, composition, scoring
-- **`pacing_analyzer.py`** - Pacing analysis: scene changes, cuts per second, retention metrics
-- **`caption_analyzer.py`** - Caption analysis: OCR, hashtags, emojis, keywords extraction
-- **`recommender.py`** - Recommendation engine: generates actionable suggestions
+## 🚀 Getting Started
 
-### Configuration & Utilities
-- **`config.py`** - Configuration constants and analysis thresholds
-- **`utils.py`** - Utility functions for data processing
+### Prerequisites
 
-## Integration
+- Python 3.11+
+- PostgreSQL
+- Redis (for background tasks)
+- FFmpeg (installed and in PATH)
 
-These modules are imported by:
-- `api/services/video_service.py`
-- `api/services/enhanced_video_service.py`
-- `api/services/metadata_extractor.py`
+### Installation
 
-Example usage in API:
-```python
-from backend.video_processor import VideoProcessor
-from backend.hook_analyzer import HookAnalyzer
-from backend.pacing_analyzer import PacingAnalyzer
-from backend.caption_analyzer import CaptionAnalyzer
-from backend.recommender import RecommendationEngine
+1.  **Navigate to the backend directory:**
+    ```bash
+    cd backend
+    ```
+
+2.  **Create a virtual environment:**
+    ```bash
+    python -m venv venv
+    source venv/bin/activate  # On Windows: venv\Scripts\activate
+    ```
+
+3.  **Install dependencies:**
+    ```bash
+    pip install -r ../requirements.txt
+    ```
+
+4.  **Environment Variables:**
+    Create a `.env` file in the project root (see `.env.example`).
+
+### Running the Server
+
+```bash
+# From project root
+uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
-## Module Dependencies
+## 🧪 Testing
 
-```
-API Services
-├── video_processor.py (base video processing)
-├── hook_analyzer.py (first 3 seconds analysis)
-├── pacing_analyzer.py (scene changes, cuts)
-├── caption_analyzer.py (OCR, text extraction)
-├── recommender.py (actionable insights)
-├── config.py (thresholds and constants)
-└── utils.py (helper functions)
+Run tests using pytest:
+
+```bash
+pytest tests/
 ```
 
-## Analysis Output
+## 📚 API Documentation
 
-These modules generate structured data including:
-- Overall viral score (0-100)
-- Individual component scores (hook, pacing, caption)
-- Detailed metrics for each category
-- Prioritized recommendations
-- Viral potential prediction
+See [API_DOCS.md](API_DOCS.md) for detailed endpoint documentation.
+Or start the server and visit `http://localhost:8000/docs` for interactive Swagger UI.
 
-## Technologies
+## 🔑 Authentication
 
-- **OpenCV** - Video processing and frame extraction
-- **EasyOCR** - Text detection and extraction
-- **NumPy** - Numerical computations
-- **MoviePy** - Video manipulation
-- **Face Recognition** - Face detection in videos
+- **JWT** (JSON Web Tokens) used for session management.
+- **Email Verification** required for account activation.
 
+## 📝 Logging
+
+Logs are written to stdout and `server.log`.

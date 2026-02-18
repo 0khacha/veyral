@@ -1,178 +1,205 @@
-# 🚀 Veyral - AI-Powered Viral Video Optimizer
+# VEYRAL — AI-Powered Short-Form Video Intelligence
 
-> Transform your short-form videos into viral sensations with AI-powered insights and actionable recommendations.
-
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Python](https://img.shields.io/badge/python-3.10+-blue.svg)
-![React](https://img.shields.io/badge/react-18+-blue.svg)
-
-## 📖 Overview
-
-**Veyral** is an intelligent SaaS platform that analyzes short-form videos (TikTok, Instagram Reels, YouTube Shorts) and provides data-driven insights to maximize virality and engagement. Upload your video and receive comprehensive analysis including viral scores, hook optimization, pacing metrics, and AI-powered recommendations.
-
-## ✨ Key Features
-
-- **🎯 Viral Score Analysis** - Get a 0-100 score predicting your video's viral potential
-- **🔥 Hook Optimization** - Analyze and optimize the critical first 3 seconds
-- **⚡ Pacing Intelligence** - Scene changes, retention metrics, and cuts per second analysis
-- **💬 Caption & Text Analysis** - OCR-powered hashtag and keyword optimization
-- **🤖 AI Coach Insights** - Powered by Google Gemini for personalized recommendations
-- **📊 Trending Topics** - Real-time YouTube Shorts trending analysis
-- **🔒 Secure Authentication** - Email verification with OTP security
-- **📈 Video Dashboard** - Track all your analyzed videos in one place
-
-## 🛠️ Tech Stack
-
-### Backend
-- **FastAPI** - High-performance Python web framework
-- **PostgreSQL** - Robust relational database
-- **Google Gemini AI** - Advanced AI analysis and insights
-- **OpenCV** - Video processing and analysis
-- **EasyOCR** - Text extraction from videos
-- **MoviePy** - Video manipulation
-- **Whisper** - Audio transcription
-
-### Frontend
-- **React 18** - Modern UI framework
-- **Vite** - Lightning-fast build tool
-- **React Router** - Client-side routing
-- **Recharts** - Beautiful data visualizations
-- **Lucide React** - Clean, modern icons
-
-### Infrastructure
-- **Docker** - Containerized deployment
-- **Docker Compose** - Multi-container orchestration
-
-## 🚀 Quick Start
-
-### Prerequisites
-
-- Python 3.10 or higher
-- Node.js 16+ and npm
-- Docker and Docker Compose (for containerized deployment)
-- Google Gemini API key ([Get it free](https://aistudio.google.com/app/apikey))
-- YouTube API key (optional, for trending topics)
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/0khacha/veyral.git
-   cd veyral/viral-video-optimizer
-   ```
-
-2. **Set up environment variables**
-   ```bash
-   cp .env.example .env
-   ```
-   
-   Edit `.env` and add your API keys:
-   ```env
-   GEMINI_API_KEY=your_gemini_api_key_here
-   YOUTUBE_API_KEY=your_youtube_api_key_here
-   DATABASE_URL=postgresql://user:password@localhost:5432/veyral_db
-   ```
-
-3. **Run with Docker (Recommended)**
-   ```bash
-   docker-compose up --build
-   ```
-   
-   The application will be available at:
-   - Frontend: http://localhost:5173
-   - Backend API: http://localhost:8000
-   - API Docs: http://localhost:8000/docs
-
-4. **Or run manually**
-   
-   **Backend:**
-   ```bash
-   pip install -r requirements.txt
-   cd api
-   uvicorn main:app --reload --host 0.0.0.0 --port 8000
-   ```
-   
-   **Frontend:**
-   ```bash
-   cd frontend
-   npm install
-   npm run dev
-   ```
-
-## � Documentation
-
-- **[Quick Start Guide](./QUICK_START.md)** - Get up and running in 5 minutes
-- **[API Documentation](./docs/API_DOCUMENTATION.md)** - Complete API reference
-- **[Deployment Guide](./docs/DEPLOYMENT.md)** - Production deployment instructions
-- **[Troubleshooting](./TROUBLESHOOTING.md)** - Common issues and solutions
-- **[Testing Guide](./docs/TESTING_GUIDE.md)** - How to test the application
-
-## 🎯 How It Works
-
-1. **Upload** - Upload your short-form video (MP4, MOV, AVI)
-2. **Analyze** - AI processes your video analyzing hooks, pacing, captions, and more
-3. **Optimize** - Receive actionable insights and recommendations
-4. **Improve** - Apply suggestions and re-upload to track improvements
-
-## 📊 Project Structure
-
-```
-viral-video-optimizer/
-├── api/                      # FastAPI backend
-│   ├── routes/              # API endpoints
-│   ├── services/            # Business logic
-│   ├── models/              # Database models
-│   └── dependencies/        # Shared dependencies
-├── backend/                 # Video analysis modules
-│   ├── video_processor.py   # Core video processing
-│   ├── hook_analyzer.py     # Hook analysis
-│   ├── pacing_analyzer.py   # Pacing metrics
-│   └── caption_analyzer.py  # OCR and caption analysis
-├── frontend/                # React frontend
-│   ├── src/
-│   │   ├── pages/          # Page components
-│   │   ├── components/     # Reusable components
-│   │   ├── contexts/       # React contexts
-│   │   └── services/       # API services
-├── docs/                    # Documentation
-├── scripts/                 # Utility scripts
-├── tests/                   # Test files
-└── docker-compose.yml       # Docker configuration
-```
-
-## 🔐 Security Features
-
-- **Email Verification** - OTP-based email verification
-- **Secure Authentication** - JWT tokens with bcrypt password hashing
-- **Input Sanitization** - Protection against injection attacks
-- **Rate Limiting** - Prevent brute-force attacks
-- **CORS Protection** - Configured CORS policies
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- Google Gemini AI for powerful AI insights
-- OpenCV community for video processing tools
-- FastAPI team for the excellent web framework
-- React team for the amazing frontend library
-
-## � Contact
-
-For questions or support, please open an issue on GitHub.
+> Analyze, optimize, and dominate short-form content with real-time AI insights, trend intelligence, and viral pattern recognition.
 
 ---
 
-**Made with ❤️ by the Veyral Team**
+## Overview
+
+VEYRAL is a full-stack AI platform that helps content creators understand **why** videos go viral and **how** to replicate that success. It combines deep video analysis, real-time trend data from YouTube, and Gemini-powered coaching into a single, premium interface.
+
+### Key Features
+
+| Feature | Description |
+|---|---|
+| **Video Analysis** | Frame-by-frame hook scoring, pacing analysis, caption evaluation, and viral prediction |
+| **AI Coach** | Conversational Gemini-powered coach that gives personalized, context-aware advice |
+| **Trend Lab** | Real-time trending topics, cross-platform arbitrage gaps, and viral hook blueprints |
+| **Sound Intelligence** | Live trending music and audio from YouTube Music — updated on every request |
+| **Script Generator** | AI-generated viral scripts tailored to your niche and platform |
+| **VEYRAL Intelligence** | Viral DNA extraction, retention engineering, and re-edit suggestions |
+
+---
+
+## Tech Stack
+
+**Frontend**
+- React 18 + Vite
+- React Router v6
+- Recharts (data visualization)
+- Lucide React (icons)
+- Vanilla CSS design system (dark mode, glassmorphism)
+
+**Backend**
+- FastAPI (Python 3.11+)
+- SQLAlchemy + SQLite (zero-config, upgradeable to PostgreSQL)
+- Google Gemini AI (`gemini-2.0-flash`)
+- YouTube Data API v3 (real-time trends & sounds)
+- JWT authentication
+
+---
+
+## Project Structure
+
+```
+veyral/
+├── backend/
+│   ├── core/               # Video processing engine (hooks, pacing, captions)
+│   ├── models/             # SQLAlchemy models & Pydantic schemas
+│   ├── routes/             # FastAPI route handlers
+│   │   ├── auth.py         # Registration, login, JWT
+│   │   ├── videos.py       # Upload & video management
+│   │   ├── analysis.py     # AI analysis pipeline
+│   │   ├── trends.py       # Trend Lab & Sound Intelligence
+│   │   ├── veyral.py       # Premium VEYRAL intelligence
+│   │   ├── ai_coach.py     # Conversational AI coach
+│   │   ├── intelligence.py # Creator intelligence dashboard
+│   │   ├── scripts.py      # Script generation
+│   │   └── video_editor.py # AI video editing suggestions
+│   ├── services/           # Business logic & external integrations
+│   │   ├── viral_trends_fetcher.py     # YouTube API integration
+│   │   ├── trend_intelligence_engine.py # AI trend discovery
+│   │   ├── gemini_service.py           # Gemini AI wrapper
+│   │   ├── veyral_core.py              # VEYRAL analysis engine
+│   │   ├── video_service.py            # Video processing pipeline
+│   │   └── ...
+│   ├── config.py           # Environment-based configuration
+│   └── main.py             # FastAPI app entry point
+├── frontend/
+│   └── src/
+│       ├── components/     # Reusable UI components
+│       ├── pages/          # Route-level page components
+│       ├── services/       # API client (axios)
+│       ├── contexts/       # React context (auth)
+│       └── index.css       # Design system & global styles
+├── scripts/                # Database utilities & setup helpers
+├── docs/                   # Architecture & API documentation
+├── .env.example            # Environment variable template
+└── requirements.txt        # Python dependencies
+```
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.11+
+- Node.js 18+
+- A [Google Gemini API key](https://aistudio.google.com/app/apikey) (free tier works)
+- A [YouTube Data API v3 key](https://console.cloud.google.com/) (free tier: 10,000 units/day)
+
+### 1. Clone & Configure
+
+```bash
+git clone https://github.com/0khacha/veyral.git
+cd veyral
+
+# Copy and fill in your API keys
+cp .env.example .env
+```
+
+Edit `.env`:
+```env
+SECRET_KEY=your-secret-key        # python -c "import secrets; print(secrets.token_hex(32))"
+GEMINI_API_KEY=your-gemini-key
+YOUTUBE_API_KEY=your-youtube-key
+```
+
+### 2. Backend Setup
+
+```bash
+# Create virtual environment
+python -m venv venv
+venv\Scripts\activate          # Windows
+# source venv/bin/activate     # macOS/Linux
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Start the API server
+uvicorn backend.main:app --reload --port 8000
+```
+
+The API will be available at `http://localhost:8000`  
+Interactive docs: `http://localhost:8000/docs`
+
+### 3. Frontend Setup
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+The app will be available at `http://localhost:5173`
+
+---
+
+## API Reference
+
+All endpoints are prefixed with `/api/v1` and require a JWT Bearer token (except auth endpoints).
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `POST` | `/auth/register` | Create a new account |
+| `POST` | `/auth/login` | Authenticate and receive JWT |
+| `GET` | `/videos` | List uploaded videos |
+| `POST` | `/videos/upload` | Upload a video for analysis |
+| `GET` | `/analysis/{id}` | Get analysis results |
+| `POST` | `/analysis/{id}/request-ai` | Trigger AI deep analysis (costs 1 credit) |
+| `GET` | `/trends` | Get trending topics (YouTube Shorts) |
+| `GET` | `/trends/sounds` | Get trending music & audio |
+| `GET` | `/trends/hashtags` | Get trending hashtags |
+| `GET` | `/trends/arbitrage` | Get cross-platform arbitrage opportunities |
+| `GET` | `/trends/hooks` | Get viral hook blueprints |
+| `POST` | `/ai-coach/chat` | Chat with the AI coach |
+| `GET` | `/health` | Health check |
+
+Full interactive documentation is available at `/docs` when the server is running.
+
+---
+
+## Environment Variables
+
+| Variable | Required | Description |
+|---|---|---|
+| `SECRET_KEY` | ✅ | JWT signing secret — generate with `secrets.token_hex(32)` |
+| `GEMINI_API_KEY` | ✅ | Google Gemini AI key for analysis & coaching |
+| `YOUTUBE_API_KEY` | ✅ | YouTube Data API v3 key for trends & sounds |
+| `DATABASE_URL` | ❌ | Database connection string (defaults to SQLite) |
+| `DEBUG` | ❌ | Enable debug mode (default: `false`) |
+| `MONTHLY_FREE_CREDITS` | ❌ | AI credits per user per month (default: `5`) |
+
+---
+
+## Development
+
+```bash
+# Run backend with auto-reload
+uvicorn backend.main:app --reload --port 8000
+
+# Run frontend dev server
+cd frontend && npm run dev
+
+# Lint frontend
+cd frontend && npm run lint
+```
+
+---
+
+## Deployment
+
+For production deployment:
+
+1. Set `DEBUG=false` in your environment
+2. Generate a strong `SECRET_KEY`
+3. Use PostgreSQL by setting `DATABASE_URL=postgresql://user:pass@host/db`
+4. Serve the frontend build (`npm run build`) via a CDN or static host
+5. Run the backend behind a reverse proxy (nginx/Caddy) with HTTPS
+
+---
+
+## License
+
+MIT — see [LICENSE](LICENSE) for details.

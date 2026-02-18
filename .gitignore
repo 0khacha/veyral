@@ -1,3 +1,12 @@
+# ─────────────────────────────────────────────────────────────
+# VEYRAL Platform — .gitignore
+# ─────────────────────────────────────────────────────────────
+
+# Environment Variables (NEVER commit secrets)
+.env
+.env.local
+.env.*.local
+
 # Python
 __pycache__/
 *.py[cod]
@@ -20,17 +29,13 @@ wheels/
 .installed.cfg
 *.egg
 
-# Virtual Environment
+# Virtual Environments
 venv/
 ENV/
 env/
-.venv
+.venv/
 
-# Environment Variables
-.env
-.env.local
-
-# Database
+# Database (SQLite files contain user data)
 *.db
 *.sqlite
 *.sqlite3
@@ -42,15 +47,16 @@ logs/
 *.log
 log.txt
 
-# IDE
+# IDE & Editor
 .vscode/
 .idea/
 *.swp
 *.swo
 *~
 .DS_Store
+Thumbs.db
 
-# Frontend
+# Frontend Build Artifacts
 frontend/node_modules/
 frontend/dist/
 frontend/.vite/
@@ -62,17 +68,17 @@ frontend/build/
 htmlcov/
 *.cover
 
-# OS
-Thumbs.db
-.DS_Store
-
-# Temporary files
+# Temporary Files
 *.tmp
 *.temp
 temp/
 tmp/
 
-# ML Models (if large)
+# ML Models (large binary files)
 ml-models/*.h5
 ml-models/*.pkl
 ml-models/*.pt
+
+# OS
+.DS_Store
+Thumbs.db

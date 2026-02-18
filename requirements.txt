@@ -1,4 +1,6 @@
-# FastAPI Backend Dependencies
+# ─────────────────────────────────────────────────────────────
+# VEYRAL Platform — Backend Dependencies
+# ─────────────────────────────────────────────────────────────
 
 # Core Framework
 fastapi>=0.110.0
@@ -7,16 +9,14 @@ python-multipart>=0.0.9
 
 # Database
 sqlalchemy>=2.0.25
-psycopg2-binary==2.9.9
 alembic>=1.13.1
 
 # Authentication
 python-jose[cryptography]>=3.3.0
 passlib[bcrypt]>=1.7.4
-# Auth Security (Pin bcrypt for passlib compatibility)
 bcrypt==4.0.1
 
-# Google Gemini AI (Free Tier)
+# AI
 google-generativeai>=0.8.3
 
 # Validation
@@ -24,25 +24,20 @@ pydantic>=2.7.0
 pydantic-settings>=2.2.0
 email-validator>=2.1.0
 
-# Background Tasks
-celery==5.3.6
-redis==5.0.1
-
-# Utilities
+# HTTP & Utilities
 python-dotenv==1.0.0
 requests>=2.31.0
-beautifulsoup4>=4.12.0
 aiofiles==23.2.1
 
-# Existing backend dependencies
+# Video Processing
 opencv-python>=4.8.0
-opencv-contrib-python>=4.8.0
 moviepy>=1.0.3
 numpy>=1.24.0
 pillow>=10.0.0
-easyocr>=1.7.0
+
+# ML / Analysis
 scikit-learn>=1.3.0
-pandas>=2.0.0
 scipy>=1.11.0
-tqdm>=4.66.0
-click>=8.1.0
+
+# Transcription
+assemblyai>=0.17.0

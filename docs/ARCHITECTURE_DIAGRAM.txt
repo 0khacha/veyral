@@ -1,0 +1,221 @@
+# AI Video Editor - System Architecture
+
+```
+┌─────────────────────────────────────────────────────────────────────┐
+│                         USER INTERFACE (React)                       │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                       │
+│  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐  │
+│  │  Video Analysis  │  │  AI Video Editor │  │  Canvas Preview  │  │
+│  │      Page        │  │    Component     │  │   (Real-time)    │  │
+│  └──────────────────┘  └──────────────────┘  └──────────────────┘  │
+│                                                                       │
+│  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐  │
+│  │  Edit Options    │  │  Processing      │  │   Download       │  │
+│  │     Panel        │  │    Spinner       │  │    Button        │  │
+│  └──────────────────┘  └──────────────────┘  └──────────────────┘  │
+│                                                                       │
+└───────────────────────────────┬─────────────────────────────────────┘
+                                │
+                                │ HTTP Requests
+                                │ (JSON)
+                                ▼
+┌─────────────────────────────────────────────────────────────────────┐
+│                      API LAYER (FastAPI)                             │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                       │
+│  POST /api/editor/auto-edit                                          │
+│  ├─ Request: { video_id, analysis_id, edit_options }                │
+│  └─ Response: { edited_video_path, download_url }                   │
+│                                                                       │
+│  GET /api/editor/preview/{video_id}                                  │
+│  ├─ Request: video_id                                                │
+│  └─ Response: { edit_plan, preview_data }                           │
+│                                                                       │
+│  POST /api/editor/hook-variations                                    │
+│  ├─ Request: { video_id, hook_texts[] }                             │
+│  └─ Response: { variations[] }                                      │
+│                                                                       │
+│  GET /api/editor/download/{filename}                                 │
+│  └─ Response: Video file (MP4)                                      │
+│                                                                       │
+└───────────────────────────────┬─────────────────────────────────────┘
+                                │
+                                │ Service Calls
+                                │
+                                ▼
+┌─────────────────────────────────────────────────────────────────────┐
+│                    PROCESSING LAYER (Python)                         │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                       │
+│  ┌─────────────────────────────────────────────────────────────┐   │
+│  │              AIVideoEditor Service                           │   │
+│  │                                                              │   │
+│  │  • auto_edit_video()                                        │   │
+│  │  • _create_edit_plan()                                      │   │
+│  │  • _apply_edits()                                           │   │
+│  │  • generate_hook_variations()                               │   │
+│  └─────────────────────────────────────────────────────────────┘   │
+│                                                                       │
+│  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐  │
+│  │   FFmpeg Engine  │  │  Gemini AI API   │  │  Temp Storage    │  │
+│  │                  │  │                  │  │                  │  │
+│  │  • Text overlays │  │  • AI insights   │  │  • Edited videos │  │
+│  │  • Color grade   │  │  • Hook text     │  │  • 24h retention │  │
+│  │  • Speed adjust  │  │  • Captions      │  │  • Auto-cleanup  │  │
+│  │  • Audio norm    │  │  • Recommendations│  │                  │  │
+│  └──────────────────┘  └──────────────────┘  └──────────────────┘  │
+│                                                                       │
+└─────────────────────────────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════
+                            DATA FLOW
+═══════════════════════════════════════════════════════════════════════
+
+1. USER UPLOADS VIDEO
+   └─> Stored in database with metadata
+
+2. AI ANALYSIS COMPLETED
+   └─> Gemini AI generates recommendations
+       ├─ Hook suggestions
+       ├─ Pacing improvements
+       ├─ Caption ideas
+       └─ Visual enhancements
+
+3. USER OPENS VIDEO EDITOR
+   └─> Frontend loads edit preview
+       ├─ Fetches AI insights
+       ├─ Generates edit plan
+       └─ Displays canvas preview
+
+4. USER CLICKS "AUTO-EDIT"
+   └─> Backend processes video
+       ├─ Creates edit plan from AI insights
+       ├─ Builds FFmpeg commands
+       ├─ Executes video processing
+       └─ Saves to temp directory
+
+5. DOWNLOAD READY
+   └─> User downloads edited video
+       └─> Uploads to social media
+
+
+═══════════════════════════════════════════════════════════════════════
+                         EDIT PLAN STRUCTURE
+═══════════════════════════════════════════════════════════════════════
+
+{
+  "hook_enhancements": [
+    {
+      "type": "text_overlay",
+      "text": "Wait for this...",
+      "start_time": 0,
+      "end_time": 3,
+      "position": "center",
+      "font_size": 72,
+      "animation": "fade_zoom"
+    }
+  ],
+  
+  "pacing_adjustments": [
+    {
+      "type": "speed_ramp",
+      "factor": 1.15,
+      "start_time": 3,
+      "end_time": "auto"
+    }
+  ],
+  
+  "caption_overlays": [
+    {
+      "type": "subtitle_style",
+      "text": "This changed everything 🔥",
+      "start_time": 1,
+      "end_time": 5,
+      "position": "bottom"
+    }
+  ],
+  
+  "visual_effects": [
+    {
+      "type": "color_grade",
+      "saturation": 1.2,
+      "contrast": 1.1,
+      "brightness": 1.05
+    }
+  ],
+  
+  "audio_enhancements": [
+    {
+      "type": "normalize",
+      "target_level": -14
+    }
+  ]
+}
+
+
+═══════════════════════════════════════════════════════════════════════
+                         FFMPEG COMMAND EXAMPLE
+═══════════════════════════════════════════════════════════════════════
+
+ffmpeg -i input.mp4 \
+  -vf "drawtext=text='Wait for this...':fontsize=72:x=(w-text_w)/2:y=(h-text_h)/2:fontcolor=white:shadowcolor=black:shadowx=3:shadowy=3:enable='between(t,0,3)',eq=saturation=1.2:contrast=1.1:brightness=1.05" \
+  -filter:v "setpts=0.87*PTS" \
+  -filter:a "atempo=1.15" \
+  -af "loudnorm" \
+  -c:v libx264 \
+  -preset medium \
+  -crf 23 \
+  -c:a aac \
+  -b:a 128k \
+  -movflags +faststart \
+  output.mp4
+
+
+═══════════════════════════════════════════════════════════════════════
+                      TECHNOLOGY STACK
+═══════════════════════════════════════════════════════════════════════
+
+Frontend:
+  • React 18
+  • Canvas API (for preview)
+  • Lucide Icons
+  • TailwindCSS (styling)
+
+Backend:
+  • FastAPI (Python)
+  • FFmpeg (video processing)
+  • Google Gemini AI
+  • PostgreSQL (database)
+
+Infrastructure:
+  • Docker (containerization)
+  • Temporary file storage
+  • Background task processing
+
+
+═══════════════════════════════════════════════════════════════════════
+                      SECURITY MEASURES
+═══════════════════════════════════════════════════════════════════════
+
+✓ User authentication required
+✓ Video ownership verification
+✓ Temporary file auto-deletion (24h)
+✓ No third-party sharing
+✓ Original videos preserved
+✓ Server-side processing (secure)
+✓ Input validation and sanitization
+
+
+═══════════════════════════════════════════════════════════════════════
+                      PERFORMANCE METRICS
+═══════════════════════════════════════════════════════════════════════
+
+Processing Time:  30-60 seconds (30-second video)
+File Size:        Similar to original (±10%)
+Quality:          High (CRF 23, AAC 128kbps)
+Format:           MP4 (H.264 + AAC)
+Compatibility:    All major social platforms
+Retention:        24 hours (temporary storage)
+```
